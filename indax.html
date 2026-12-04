@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="معجمي" />
+  <meta name="description" content="معجمي — قاموسك الشخصي لتنظيم ومراجعة الكلمات والمفردات بذكاء" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234f46e5'/%3E%3Cpath d='M144 136h104c26.5 0 48 21.5 48 48v192c-16-14-36-22-58-22H144V136zm224 0H264c-26.5 0-48 21.5-48 48v192c16-14 36-22 58-22h94V136z' fill='none' stroke='%23ffffff' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" id="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234f46e5'/%3E%3Cpath d='M144 136h104c26.5 0 48 21.5 48 48v192c-16-14-36-22-58-22H144V136zm224 0H264c-26.5 0-48 21.5-48 48v192c16-14 36-22 58-22h94V136z' fill='none' stroke='%23ffffff' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>معجمي — قاموسك الشخصي لتنظيم ومراجعة الكلمات</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-2: #334155;
+      --text-3: #64748b;
+      --brand: #4f46e5;
+      --brand-hover: #4338ca;
+      --brand-bg: #eef2ff;
+      --brand-text: #4338ca;
+      --brand-border: #c7d2fe;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.16);
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-soft: #1e293b;
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --brand: #6366f1;
+      --brand-hover: #4f46e5;
+      --brand-bg: rgba(99, 102, 241, 0.18);
+      --brand-text: #c7d2fe;
+      --brand-border: rgba(99, 102, 241, 0.35);
+      --emerald: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --rose: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.15);
+      --rose-border: rgba(244, 63, 94, 0.35);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    .font-latin {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button, input, select, textarea, label {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    input, select, textarea {
+      -webkit-appearance: none;
+      appearance: none;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 10px center;
+      padding-left: 32px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+
+    svg.icon {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    svg.icon-sm { width: 15px; height: 15px; }
+    svg.icon-lg { width: 22px; height: 22px; }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-3);
+      display: none;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-3);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--brand-text);
+      box-shadow: var(--shadow);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .btn-secondary:hover { background: var(--surface-2); }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon:hover { background: var(--surface-2); }
+
+    .btn-install {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 11px;
+    }
+
+    .desktop-only-btn { display: none; }
+
+    /* Main Container */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 96px;
+    }
+
+    .section-stack > * + * {
+      margin-top: 16px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-3);
+      font-weight: 600;
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .stat-value {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tone-brand { background: var(--brand-bg); color: var(--brand-text); }
+    .tone-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .tone-amber { background: var(--amber-bg); color: var(--amber); }
+    .tone-rose { background: var(--rose-bg); color: var(--rose); }
+
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+
+    /* Progress Strip */
+    .progress-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-fill-mastered { background: #10b981; height: 100%; transition: width 0.4s; }
+    .progress-fill-learning { background: #f59e0b; height: 100%; transition: width 0.4s; }
+    .progress-fill-brand { background: var(--brand); height: 100%; transition: width 0.3s; }
+
+    /* Controls Card */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box input {
+      padding-right: 40px;
+      padding-left: 36px;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      pointer-events: none;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controls-selects {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .controls-selects select {
+      flex: 1;
+      min-width: 125px;
+    }
+
+    .layout-toggle {
+      display: flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .layout-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-3);
+    }
+
+    .layout-btn.active {
+      background: var(--surface);
+      color: var(--brand-text);
+      box-shadow: var(--shadow);
+    }
+
+    .pills-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .status-pills::-webkit-scrollbar { display: none; }
+
+    .status-pill {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .status-pill.active {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .results-count {
+      font-size: 12px;
+      color: var(--text-3);
+      font-weight: 600;
+    }
+
+    /* Words Grid & List */
+    .words-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .words-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .word-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .word-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .word-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .word-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .word-pron {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .word-meaning {
+      margin: 8px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .word-example {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--text-3);
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .word-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--brand-text);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .word-card-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge-new { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .badge-learning { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-mastered { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-pos { background: var(--surface-2); color: var(--text-2); }
+    .badge-cat { background: var(--brand-bg); color: var(--brand-text); }
+
+    .mini-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-3);
+    }
+
+    .mini-btn:hover { background: var(--surface-2); color: var(--brand); }
+    .mini-btn.fav-on { color: #f59e0b; background: var(--amber-bg); }
+    .mini-btn.danger:hover { color: var(--rose); background: var(--rose-bg); }
+
+    .word-row-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Empty & Done States */
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      color: var(--text-3);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Flashcards */
+    .narrow-wrap {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .fc-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fc-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .fc-toolbar select {
+      width: auto;
+      flex: 1;
+      min-width: 130px;
+      padding: 8px 12px 8px 30px;
+      font-size: 14px;
+    }
+
+    .fc-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-3);
+    }
+
+    /* iOS-safe Flip Card (uses opacity/visibility swap alongside smooth scale so Safari never glitches) */
+    .fc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      min-height: 290px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .fc-card:active {
+      transform: scale(0.99);
+    }
+
+    .fc-card.is-back {
+      border: 2px solid var(--brand-border);
+      background: linear-gradient(155deg, var(--brand-bg), var(--surface) 55%);
+    }
+
+    .fc-face-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fc-face-center {
+      text-align: center;
+      padding: 18px 4px;
+    }
+
+    .fc-main-text {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .fc-sub-text {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-3);
+    }
+
+    .fc-hint {
+      margin: 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .rate-btn {
+      padding: 12px 8px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rate-hard { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .rate-good { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .rate-easy { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+
+    .fc-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: right;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .quiz-opt.correct {
+      border: 2px solid #10b981;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .quiz-opt.wrong {
+      border: 2px solid #f43f5e;
+      background: var(--rose-bg);
+      color: var(--rose);
+    }
+
+    .quiz-opt.dim { opacity: 0.5; }
+
+    /* Modals (Bottom Sheet on iPhone, Centered on Desktop) */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+
+    .field-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .auto-pron-bar {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-listen-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--brand-text);
+      border: 1px solid var(--brand-border);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .mobile-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      height: 62px;
+      padding: 0 6px;
+    }
+
+    .mnav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 0;
+      color: var(--text-3);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .mnav-tab.active {
+      color: var(--brand);
+      font-weight: 800;
+    }
+
+    .mnav-add-circle {
+      width: 40px;
+      height: 40px;
+      margin-top: -14px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 78px;
+      left: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .toast-success { background: #059669; }
+    .toast-error { background: #e11d48; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .brand-sub { display: block; }
+      .field-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-panel { border-radius: 24px; border: 1px solid var(--border); max-height: 90vh; padding-bottom: 0; }
+      .pills-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+      .words-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .word-row-card { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+      .desktop-only-btn { display: inline-flex; }
+      .mobile-bottom-nav { display: none; }
+      .main-wrap { padding: 24px 24px 40px; }
+      .controls-top { flex-direction: row; align-items: center; }
+      .toast-container { bottom: 20px; right: auto; align-items: flex-start; }
+    }
+
+    @media (min-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .words-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <i data-icon="book-open-text" data-size="lg"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">معجمي</h1>
+          <p class="brand-sub">قاموسك الشخصي ومُنظّم المفردات</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <button id="nav-library" type="button" class="nav-tab active">
+          <i data-icon="library"></i>
+          <span>قاموسي</span>
+        </button>
+        <button id="nav-flashcards" type="button" class="nav-tab">
+          <i data-icon="layers"></i>
+          <span>مراجعة</span>
+        </button>
+        <button id="nav-quiz" type="button" class="nav-tab">
+          <i data-icon="brain-circuit"></i>
+          <span>اختبار</span>
+        </button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button id="btn-install-pwa" type="button" class="btn-install hidden">
+          <i data-icon="smartphone-charging" data-size="sm"></i>
+          <span>تثبيت</span>
+        </button>
+        <button id="btn-open-add" type="button" class="btn-primary desktop-only-btn">
+          <i data-icon="plus"></i>
+          <span>كلمة جديدة</span>
+        </button>
+        <button id="btn-sync-now" type="button" class="btn-icon hidden" title="مزامنة الآن مع Google Sheets" aria-label="مزامنة الآن">
+          <i data-icon="cloud"></i>
+        </button>
+        <button id="btn-open-data" type="button" class="btn-icon" title="التصنيفات والمزامنة السحابية وتثبيت التطبيق" aria-label="الإعدادات والمزامنة">
+          <i data-icon="sliders-horizontal"></i>
+        </button>
+        <button id="btn-toggle-theme" type="button" class="btn-icon" title="تبديل المظهر" aria-label="تبديل المظهر">
+          <span id="theme-icon-wrap"><i data-icon="moon"></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+
+    <!-- ==================== VIEW 1: LIBRARY ==================== -->
+    <section id="view-library" class="section-stack">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <p class="stat-label">إجمالي الكلمات</p>
+            <p id="stat-total" class="stat-value">0</p>
+          </div>
+          <div class="stat-icon tone-brand"><i data-icon="book-marked"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <p class="stat-label">تم إتقانها</p>
+            <div class="stat-value-row">
+              <p id="stat-mastered" class="stat-value text-emerald">0</p>
+              <span id="stat-percent" style="font-size:12px;font-weight:700;" class="text-emerald">0%</span>
+            </div>
+          </div>
+          <div class="stat-icon tone-emerald"><i data-icon="check-circle-2"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <p class="stat-label">قيد المراجعة</p>
+            <p id="stat-learning" class="stat-value text-amber">0</p>
+          </div>
+          <div class="stat-icon tone-amber"><i data-icon="refresh-cw"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <p class="stat-label">كلمات جديدة</p>
+            <p id="stat-new" class="stat-value text-rose">0</p>
+          </div>
+          <div class="stat-icon tone-rose"><i data-icon="sparkles"></i></div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-strip">
+        <span style="font-size:12px;font-weight:700;color:var(--text-2);flex-shrink:0;">نسبة الإتقان</span>
+        <div class="progress-track">
+          <div id="bar-mastered" class="progress-fill-mastered" style="width:0%"></div>
+          <div id="bar-learning" class="progress-fill-learning" style="width:0%"></div>
+        </div>
+        <span id="bar-label" style="font-size:12px;font-weight:800;flex-shrink:0;">0 / 0</span>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="controls-card">
+        <div class="controls-top">
+          <div class="search-box">
+            <span class="search-icon"><i data-icon="search" data-size="sm"></i></span>
+            <input id="search-input" type="text" placeholder="ابحث عن كلمة، معنى، مثال، أو ملاحظة..." />
+            <button id="btn-clear-search" type="button" class="clear-search-btn hidden" title="مسح البحث" aria-label="مسح البحث">
+              <i data-icon="x" data-size="sm"></i>
+            </button>
+          </div>
+          <div class="controls-selects">
+            <select id="filter-category" aria-label="تصفية حسب التصنيف">
+              <option value="all">كل التصنيفات</option>
+            </select>
+            <select id="sort-select" aria-label="ترتيب الكلمات">
+              <option value="newest">الأحدث إضافة</option>
+              <option value="alpha">أبجدياً (A–Z)</option>
+              <option value="least-reviewed">الأقل مراجعة</option>
+              <option value="most-reviewed">الأكثر مراجعة</option>
+            </select>
+            <div class="layout-toggle">
+              <button id="btn-view-grid" type="button" class="layout-btn active" title="عرض بطاقات" aria-label="عرض بطاقات">
+                <i data-icon="layout-grid" data-size="sm"></i>
+              </button>
+              <button id="btn-view-list" type="button" class="layout-btn" title="عرض قائمة" aria-label="عرض قائمة">
+                <i data-icon="list" data-size="sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pills-bar">
+          <div id="status-pills" class="status-pills">
+            <button data-status="all" type="button" class="status-pill active">الكل</button>
+            <button data-status="new" type="button" class="status-pill">جديدة</button>
+            <button data-status="learning" type="button" class="status-pill">قيد المراجعة</button>
+            <button data-status="mastered" type="button" class="status-pill">متقنة</button>
+            <button data-status="favorite" type="button" class="status-pill">
+              <i data-icon="star" data-size="sm"></i>
+              <span>المفضلة</span>
+            </button>
+          </div>
+          <span id="results-count" class="results-count">عرض 0 كلمة</span>
+        </div>
+      </div>
+
+      <!-- Words Container -->
+      <div id="words-container" class="words-grid"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-box hidden">
+        <div class="empty-icon"><i data-icon="search-x" data-size="lg"></i></div>
+        <h3 style="margin:0 0 6px;font-size:16px;font-weight:800;">لا توجد كلمات مطابقة</h3>
+        <p style="margin:0 auto 16px;font-size:13px;color:var(--text-3);max-width:360px;">جرّب تغيير كلمات البحث أو إزالة الفلاتر، أو أضف كلمة جديدة إلى قاموسك الآن.</p>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button id="btn-reset-filters" type="button" class="btn-secondary">إعادة ضبط الفلاتر</button>
+          <button id="btn-empty-add" type="button" class="btn-primary">إضافة كلمة جديدة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden narrow-wrap section-stack">
+      <div class="fc-toolbar">
+        <div class="fc-toolbar-group">
+          <select id="fc-filter-scope" aria-label="نطاق المراجعة">
+            <option value="due">الجديدة وقيد المراجعة</option>
+            <option value="all">كل الكلمات</option>
+            <option value="favorite">المفضلة فقط</option>
+          </select>
+          <select id="fc-filter-category" aria-label="تصنيف المراجعة">
+            <option value="all">كل التصنيفات</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btn-fc-direction" type="button" class="btn-secondary" style="padding:8px 10px;font-size:12px;">
+            <i data-icon="arrow-left-right" data-size="sm"></i>
+            <span id="fc-dir-label">الكلمة ← المعنى</span>
+          </button>
+          <button id="btn-fc-shuffle" type="button" class="btn-icon" title="خلط البطاقات" aria-label="خلط البطاقات">
+            <i data-icon="shuffle" data-size="sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="fc-active-area" class="section-stack">
+        <div class="fc-meta-row">
+          <span id="fc-counter">البطاقة 1 من 1</span>
+          <span>اضغط البطاقة لقلبها أو اسحب للتنقل</span>
+        </div>
+        <div class="progress-track" style="height:8px;">
+          <div id="fc-progress-bar" class="progress-fill-brand" style="width:0%"></div>
+        </div>
+
+        <!-- Flashcard (iOS-safe face switching) -->
+        <div id="fc-card-wrapper" role="button" tabindex="0" class="fc-card">
+          <div id="fc-front-face" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;">
+            <div class="fc-face-top">
+              <span id="fc-front-badge" class="badge badge-cat"></span>
+              <button id="btn-fc-speak" type="button" class="btn-icon" title="استمع للنطق" aria-label="استمع للنطق">
+                <i data-icon="volume-2"></i>
+              </button>
+            </div>
+            <div class="fc-face-center">
+              <p id="fc-front-main" class="fc-main-text"></p>
+              <p id="fc-front-sub" class="fc-sub-text font-latin"></p>
+            </div>
+            <p class="fc-hint">
+              <i data-icon="rotate-cw" data-size="sm"></i>
+              <span>اضغط لإظهار الإجابة</span>
+            </p>
+          </div>
+
+          <div id="fc-back-face" class="hidden" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;">
+            <div class="fc-face-top">
+              <span id="fc-back-category" class="badge badge-pos"></span>
+              <span id="fc-back-status" class="badge"></span>
+            </div>
+            <div class="fc-face-center">
+              <p id="fc-back-main" class="fc-main-text" style="font-size:24px;"></p>
+              <p id="fc-back-example" class="word-example" style="margin-top:14px;"></p>
+              <p id="fc-back-notes" style="margin:10px 0 0;font-size:12px;color:var(--text-3);"></p>
+            </div>
+            <p class="fc-hint" style="color:var(--brand-text);font-weight:700;">قيّم مدى تذكرك لهذه الكلمة أدناه</p>
+          </div>
+        </div>
+
+        <!-- Rating Buttons -->
+        <div class="rate-grid">
+          <button id="btn-rate-hard" type="button" class="rate-btn rate-hard">
+            <i data-icon="rotate-ccw"></i>
+            <span>لم أتذكرها</span>
+          </button>
+          <button id="btn-rate-good" type="button" class="rate-btn rate-good">
+            <i data-icon="refresh-cw"></i>
+            <span>تحتاج مراجعة</span>
+          </button>
+          <button id="btn-rate-easy" type="button" class="rate-btn rate-easy">
+            <i data-icon="check-circle-2"></i>
+            <span>أتقنتها</span>
+          </button>
+        </div>
+
+        <div class="fc-nav-row">
+          <button id="btn-fc-prev" type="button" class="btn-secondary">
+            <i data-icon="chevron-right" data-size="sm"></i>
+            <span>السابقة</span>
+          </button>
+          <button id="btn-fc-next" type="button" class="btn-secondary">
+            <span>تخطي</span>
+            <i data-icon="chevron-left" data-size="sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="fc-done-state" class="empty-box hidden">
+        <div class="empty-icon tone-emerald"><i data-icon="award" data-size="lg"></i></div>
+        <h3 id="fc-done-title" style="margin:0 0 6px;font-size:18px;font-weight:800;">أحسنت! أنهيت جلسة المراجعة</h3>
+        <p id="fc-done-desc" style="margin:0 auto 18px;font-size:13px;color:var(--text-3);max-width:380px;"></p>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button id="btn-fc-restart" type="button" class="btn-primary">بدء جلسة جديدة</button>
+          <button id="btn-fc-back-lib" type="button" class="btn-secondary">العودة للقاموس</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: QUIZ ==================== -->
+    <section id="view-quiz" class="hidden narrow-wrap section-stack">
+      <div id="quiz-setup" class="quiz-card section-stack">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="stat-icon tone-brand"><i data-icon="brain-circuit"></i></div>
+          <div>
+            <h2 style="margin:0;font-size:18px;font-weight:800;">اختبار سريع للمفردات</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--text-3);">اختبر حفظك من خلال أسئلة اختيار من متعدد مولّدة من قاموسك</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+          <div>
+            <label for="quiz-category" class="field-label">التصنيف</label>
+            <select id="quiz-category"><option value="all">كل التصنيفات</option></select>
+          </div>
+          <div>
+            <label for="quiz-count" class="field-label">عدد الأسئلة</label>
+            <select id="quiz-count">
+              <option value="5">5 أسئلة</option>
+              <option value="10">10 أسئلة</option>
+              <option value="all">كل الكلمات المتاحة</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quiz-warning" class="hidden" style="font-size:12px;font-weight:700;padding:12px;border-radius:12px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);">
+          تحتاج إلى 4 كلمات على الأقل في قاموسك لبدء اختبار الاختيار من متعدد.
+        </div>
+
+        <button id="btn-start-quiz" type="button" class="btn-primary" style="width:100%;padding:12px;">ابدأ الاختبار الآن</button>
+      </div>
+
+      <div id="quiz-active" class="quiz-card section-stack hidden">
+        <div class="fc-meta-row">
+          <span id="quiz-q-counter">السؤال 1 من 5</span>
+          <span id="quiz-score-live" class="text-emerald">النتيجة: 0</span>
+        </div>
+        <div class="progress-track" style="height:8px;">
+          <div id="quiz-progress" class="progress-fill-brand" style="width:0%"></div>
+        </div>
+
+        <div style="text-align:center;padding:12px 0;">
+          <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:var(--text-3);">ما معنى هذه الكلمة؟</p>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+            <h3 id="quiz-word" style="margin:0;font-size:28px;font-weight:800;"></h3>
+            <button id="btn-quiz-speak" type="button" class="btn-icon" title="استمع للنطق" aria-label="استمع للنطق">
+              <i data-icon="volume-2"></i>
+            </button>
+          </div>
+          <p id="quiz-pron" class="word-pron font-latin"></p>
+        </div>
+
+        <div id="quiz-options" class="quiz-options"></div>
+
+        <div id="quiz-next-wrap" class="hidden" style="display:flex;justify-content:flex-end;">
+          <button id="btn-quiz-next" type="button" class="btn-primary">
+            <span>السؤال التالي</span>
+            <i data-icon="chevron-left" data-size="sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="quiz-card hidden" style="text-align:center;">
+        <div class="empty-icon tone-brand"><i data-icon="trophy" data-size="lg"></i></div>
+        <h3 style="margin:0;font-size:20px;font-weight:800;">انتهى الاختبار!</h3>
+        <p id="quiz-final-score" style="margin:8px 0 4px;font-size:28px;font-weight:800;color:var(--brand);">0 / 0</p>
+        <p id="quiz-final-msg" style="margin:0 0 18px;font-size:13px;color:var(--text-3);"></p>
+        <div id="quiz-missed-wrap" class="hidden" style="text-align:right;background:var(--surface-2);border-radius:16px;padding:14px;margin-bottom:18px;">
+          <p style="margin:0 0 8px;font-size:12px;font-weight:800;" class="text-rose">كلمات تحتاج إلى مراجعة:</p>
+          <ul id="quiz-missed-list" style="list-style:none;margin:0;padding:0;"></ul>
+        </div>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button id="btn-quiz-retry" type="button" class="btn-primary">اختبار جديد</button>
+          <button id="btn-quiz-to-lib" type="button" class="btn-secondary">العودة للقاموس</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: ADD / EDIT WORD ==================== -->
+  <div id="modal-word" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-word-title" class="modal-title">إضافة كلمة جديدة</h2>
+        <button id="btn-close-word-modal" type="button" class="mini-btn" aria-label="إغلاق">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <form id="form-word" class="modal-body">
+        <input type="hidden" id="input-id" />
+        <input type="hidden" id="input-pron" />
+        <input type="hidden" id="input-audio-url" />
+
+        <div class="field-group">
+          <label for="input-word" class="field-label">الكلمة أو المصطلح *</label>
+          <input id="input-word" type="text" required placeholder="مثال: Resilient" />
+          <div id="auto-pron-bar" class="auto-pron-bar hidden">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+              <i data-icon="audio-lines" data-size="sm" style="color:var(--brand);"></i>
+              <span id="auto-pron-status" style="font-size:12px;font-weight:700;color:var(--brand-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">النطق الصوتي التلقائي جاهز</span>
+            </div>
+            <button id="btn-preview-speak" type="button" class="btn-listen-mini">
+              <i data-icon="volume-2" data-size="sm"></i>
+              <span>استمع</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="input-meaning" class="field-label">المعنى / الترجمة *</label>
+          <input id="input-meaning" type="text" required placeholder="مثال: مرن وقادر على التعافي سريعاً من الصعوبات" />
+        </div>
+
+        <div class="field-grid-3">
+          <div>
+            <label for="input-pos" class="field-label">نوع الكلمة</label>
+            <select id="input-pos">
+              <option value="اسم">اسم</option>
+              <option value="فعل">فعل</option>
+              <option value="صفة">صفة</option>
+              <option value="ظرف">ظرف</option>
+              <option value="تعبير">تعبير</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-category" class="field-label">التصنيف</label>
+            <select id="input-category"></select>
+          </div>
+          <div>
+            <label for="input-status" class="field-label">حالة الحفظ</label>
+            <select id="input-status">
+              <option value="new">جديدة</option>
+              <option value="learning">قيد المراجعة</option>
+              <option value="mastered">متقنة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="input-example" class="field-label">جملة مثال (اختياري)</label>
+          <textarea id="input-example" rows="2" placeholder="اكتب جملة توضح استخدام الكلمة في سياقها..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="input-notes" class="field-label">ملاحظة أو رابط ذهني للتذكر (اختياري)</label>
+          <input id="input-notes" type="text" placeholder="مثال: مرادفة لـ Adaptable في سياق التحديات" />
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-cancel-word" type="button" class="btn-secondary">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ الكلمة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CATEGORIES & DATA ==================== -->
+  <div id="modal-data" class="modal-backdrop hidden">
+    <div class="modal-panel" style="max-width:460px;">
+      <div class="modal-header">
+        <h2 class="modal-title">التصنيفات والنسخ الاحتياطي</h2>
+        <button id="btn-close-data-modal" type="button" class="mini-btn" aria-label="إغلاق">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div class="modal-body section-stack">
+        <!-- Google Sheets Cloud Sync -->
+        <div style="background:var(--brand-bg);border:1px solid var(--brand-border);border-radius:16px;padding:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:800;color:var(--brand-text);display:inline-flex;align-items:center;gap:6px;">
+              <i data-icon="cloud" data-size="sm"></i>
+              <span>المزامنة السحابية (Google Sheets)</span>
+            </span>
+            <span id="sync-status-badge" class="badge badge-pos">غير متصل</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:12px;color:var(--text-2);line-height:1.6;">
+            اربط التطبيق بجدول Google Sheets لمزامنة كلماتك تلقائياً بين الآيفون واللابتوب.
+          </p>
+          <div style="margin-bottom:8px;">
+            <input id="input-sync-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" style="background:var(--surface);font-size:13px;" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-save-sync" type="button" class="btn-primary" style="flex:1;font-size:12px;padding:9px 12px;">حفظ ومزامنة الآن</button>
+            <button id="btn-copy-gas" type="button" class="btn-secondary" style="font-size:12px;padding:9px 12px;">
+              <i data-icon="copy" data-size="sm"></i>
+              <span>نسخ كود السكربت</span>
+            </button>
+            <button id="btn-disconnect-sync" type="button" class="btn-secondary hidden" style="font-size:12px;padding:9px 12px;color:var(--rose);">فصل</button>
+          </div>
+          <p id="sync-last-time" style="margin:8px 0 0;font-size:11px;color:var(--text-3);"></p>
+        </div>
+
+        <div style="padding-top:14px;border-top:1px solid var(--border-soft);">
+          <p class="field-label">إدارة التصنيفات</p>
+          <form id="form-category" style="display:flex;gap:8px;margin-bottom:10px;">
+            <input id="input-new-category" type="text" required placeholder="اسم تصنيف جديد..." />
+            <button type="submit" class="btn-primary" style="flex-shrink:0;">إضافة</button>
+          </form>
+          <div id="categories-list" class="chips-wrap"></div>
+        </div>
+
+        <div style="padding-top:14px;border-top:1px solid var(--border-soft);">
+          <p class="field-label">تصدير واستيراد القاموس</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <button id="btn-export-json" type="button" class="btn-secondary">
+              <i data-icon="download" data-size="sm"></i>
+              <span>تصدير JSON</span>
+            </button>
+            <button id="btn-export-csv" type="button" class="btn-secondary">
+              <i data-icon="file-spreadsheet" data-size="sm"></i>
+              <span>تصدير CSV</span>
+            </button>
+          </div>
+          <label class="btn-secondary" style="width:100%;border-style:dashed;cursor:pointer;">
+            <i data-icon="upload" data-size="sm"></i>
+            <span>استيراد ملف JSON محفوظ سابقاً</span>
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+
+        <div style="padding-top:14px;border-top:1px solid var(--border-soft);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span class="field-label" style="margin:0;">تطبيق الجوال (PWA)</span>
+            <span id="pwa-status-badge" class="badge badge-cat">جاهز للتثبيت</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:12px;color:var(--text-3);line-height:1.6;">
+            على الآيفون (Safari): اضغط زر <strong>المشاركة</strong> ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong> لتشغيل <strong>معجمي</strong> كتطبيق مستقل بملء الشاشة.
+          </p>
+          <button id="btn-modal-install-pwa" type="button" class="btn-primary hidden" style="width:100%;">
+            <i data-icon="download-cloud" data-size="sm"></i>
+            <span>تثبيت التطبيق على الجهاز الآن</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
+  <div id="modal-confirm" class="modal-backdrop hidden">
+    <div class="modal-panel" style="max-width:380px;">
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div class="stat-icon tone-rose"><i data-icon="trash-2"></i></div>
+          <div>
+            <h3 style="margin:0;font-size:15px;font-weight:800;">حذف الكلمة</h3>
+            <p id="confirm-text" style="margin:3px 0 0;font-size:13px;color:var(--text-3);">هل أنت متأكد من حذف هذه الكلمة؟</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-confirm-cancel" type="button" class="btn-secondary">إلغاء</button>
+          <button id="btn-confirm-ok" type="button" class="btn-primary" style="background:#e11d48;">نعم، احذف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="التنقل السريع للجوال">
+    <div class="mobile-bottom-grid">
+      <button id="mnav-library" type="button" class="mnav-tab active">
+        <i data-icon="library"></i>
+        <span>قاموسي</span>
+      </button>
+      <button id="mnav-flashcards" type="button" class="mnav-tab">
+        <i data-icon="layers"></i>
+        <span>مراجعة</span>
+      </button>
+      <button id="mnav-quiz" type="button" class="mnav-tab">
+        <i data-icon="brain-circuit"></i>
+        <span>اختبار</span>
+      </button>
+      <button id="mnav-add" type="button" class="mnav-tab" style="color:var(--brand);font-weight:800;">
+        <span class="mnav-add-circle"><i data-icon="plus"></i></span>
+        <span>إضافة</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ICON_PATHS = {
+        'arrow-left-right': '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+        'audio-lines': '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
+        'award': '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+        'book-marked': '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><polyline points="10 2 10 10 13 7 16 10 16 2"/>',
+        'book-open-text': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/><path d="M6 8h2"/><path d="M6 12h2"/><path d="M16 8h2"/><path d="M16 12h2"/>',
+        'brain-circuit': '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/>',
+        'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+        'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+        'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+        'download-cloud': '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/>',
+        'file-spreadsheet': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>',
+        'layers': '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+        'layout-grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+        'library': '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+        'list': '<line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>',
+        'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        'pencil': '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+        'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+        'rotate-cw': '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+        'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        'search-x': '<path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        'shuffle': '<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
+        'sliders-horizontal': '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+        'smartphone-charging': '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12.667 8 10 12h4l-2.667 4"/>',
+        'sparkles': '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
+        'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        'sticky-note': '<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>',
+        'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+        'trophy': '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+        'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+        'volume-2': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+        'cloud': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+        'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+      };
+
+      function svgIcon(name, size, filled) {
+        const paths = ICON_PATHS[name] || '';
+        const cls = size === 'sm' ? 'icon icon-sm' : size === 'lg' ? 'icon icon-lg' : 'icon';
+        const fillAttr = filled ? 'currentColor' : 'none';
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${fillAttr}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${paths}</svg>`;
+      }
+
+      function renderStaticIcons() {
+        const nodes = document.querySelectorAll('i[data-icon]');
+        for (let i = 0; i < nodes.length; i++) {
+          const el = nodes[i];
+          const name = el.getAttribute('data-icon');
+          const size = el.getAttribute('data-size') || '';
+          const wrapper = document.createElement('span');
+          wrapper.innerHTML = svgIcon(name, size, false);
+          const svg = wrapper.firstChild;
+          if (svg && el.parentNode) {
+            if (el.getAttribute('style')) svg.setAttribute('style', el.getAttribute('style'));
+            el.parentNode.replaceChild(svg, el);
+          }
+        }
+      }
+
+      const STORAGE_KEY = 'mujami_vocab_v1';
+      const CAT_STORAGE_KEY = 'mujami_categories_v1';
+      const THEME_STORAGE_KEY = 'mujami_theme_v1';
+      const SYNC_URL_KEY = 'mujami_sync_url_v1';
+
+      const APPS_SCRIPT_CODE = `function getOrCreateSheet_(name, headers) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    sheet.appendRow(headers);
+  } else if (sheet.getLastRow() === 0) {
+    sheet.appendRow(headers);
+  }
+  return sheet;
+}
+
+var WORD_HEADERS = ['id','word','pronunciation','audioUrl','meaning','partOfSpeech','category','example','notes','status','favorite','reviewCount','createdAt'];
+
+function doGet() {
+  var wordsSheet = getOrCreateSheet_('Words', WORD_HEADERS);
+  var catSheet = getOrCreateSheet_('Categories', ['name']);
+  var wordRows = wordsSheet.getDataRange().getValues();
+  var words = [];
+  for (var i = 1; i < wordRows.length; i++) {
+    var r = wordRows[i];
+    if (!r[1]) continue;
+    words.push({
+      id: String(r[0] || ('w_' + i)),
+      word: String(r[1] || ''),
+      pronunciation: String(r[2] || ''),
+      audioUrl: String(r[3] || ''),
+      meaning: String(r[4] || ''),
+      partOfSpeech: String(r[5] || 'اسم'),
+      category: String(r[6] || 'عام'),
+      example: String(r[7] || ''),
+      notes: String(r[8] || ''),
+      status: String(r[9] || 'new'),
+      favorite: r[10] === true || String(r[10]).toLowerCase() === 'true',
+      reviewCount: Number(r[11]) || 0,
+      createdAt: String(r[12] || new Date().toISOString())
+    });
+  }
+  var catRows = catSheet.getDataRange().getValues();
+  var categories = [];
+  for (var j = 1; j < catRows.length; j++) {
+    if (catRows[j][0]) categories.push(String(catRows[j][0]));
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, words: words, categories: categories }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var payload = JSON.parse(e.postData.contents || '{}');
+  var words = Array.isArray(payload.words) ? payload.words : [];
+  var categories = Array.isArray(payload.categories) ? payload.categories : [];
+
+  var wordsSheet = getOrCreateSheet_('Words', WORD_HEADERS);
+  wordsSheet.clearContents();
+  var wData = [WORD_HEADERS];
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i];
+    wData.push([
+      w.id || '', w.word || '', w.pronunciation || '', w.audioUrl || '',
+      w.meaning || '', w.partOfSpeech || 'اسم', w.category || 'عام',
+      w.example || '', w.notes || '', w.status || 'new',
+      Boolean(w.favorite), Number(w.reviewCount) || 0, w.createdAt || new Date().toISOString()
+    ]);
+  }
+  wordsSheet.getRange(1, 1, wData.length, WORD_HEADERS.length).setValues(wData);
+
+  var catSheet = getOrCreateSheet_('Categories', ['name']);
+  catSheet.clearContents();
+  var cData = [['name']];
+  for (var j = 0; j < categories.length; j++) {
+    cData.push([categories[j]]);
+  }
+  catSheet.getRange(1, 1, cData.length, 1).setValues(cData);
+
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, count: words.length }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      const DEFAULT_CATEGORIES = ['أكاديمي', 'عمل وتقنية', 'محادثة يومية', 'أدب وثقافة', 'عام'];
+
+      const STARTER_WORDS = [
+        {
+          id: 'w1',
+          word: 'Resilient',
+          pronunciation: '/rɪˈzɪljənt/',
+          audioUrl: '',
+          meaning: 'مرن وقادر على التعافي بسرعة من الصعوبات',
+          partOfSpeech: 'صفة',
+          category: 'أكاديمي',
+          example: 'Small businesses proved remarkably resilient during the economic shift.',
+          notes: 'تُستخدم لوصف الأشخاص والأنظمة القادرة على الصمود.',
+          status: 'mastered',
+          favorite: true,
+          reviewCount: 4,
+          createdAt: '2026-11-28T10:00:00Z'
+        },
+        {
+          id: 'w2',
+          word: 'Pragmatic',
+          pronunciation: '/præɡˈmætɪk/',
+          audioUrl: '',
+          meaning: 'عملي وواقعي في التعامل مع المشكلات',
+          partOfSpeech: 'صفة',
+          category: 'عمل وتقنية',
+          example: 'We need a pragmatic approach to launch the product on time.',
+          notes: 'عكس المثالي أو النظري البحت (Idealistic).',
+          status: 'learning',
+          favorite: false,
+          reviewCount: 2,
+          createdAt: '2026-11-29T14:30:00Z'
+        },
+        {
+          id: 'w3',
+          word: 'Eloquent',
+          pronunciation: '/ˈeləkwənt/',
+          audioUrl: '',
+          meaning: 'فصيح، بليغ، ويجيد التعبير بإقناع',
+          partOfSpeech: 'صفة',
+          category: 'أدب وثقافة',
+          example: 'She delivered an eloquent speech that moved the entire audience.',
+          notes: 'الاسم منها Eloquence (الفصاحة).',
+          status: 'learning',
+          favorite: true,
+          reviewCount: 1,
+          createdAt: '2026-11-30T09:15:00Z'
+        },
+        {
+          id: 'w4',
+          word: 'Ubiquitous',
+          pronunciation: '/juːˈbɪkwɪtəs/',
+          audioUrl: '',
+          meaning: 'منتشر في كل مكان، واسع الحضور',
+          partOfSpeech: 'صفة',
+          category: 'عمل وتقنية',
+          example: 'Smartphones have become ubiquitous in modern daily life.',
+          notes: 'كلمة متكررة في المقالات التقنية والأكاديمية.',
+          status: 'new',
+          favorite: false,
+          reviewCount: 0,
+          createdAt: '2026-12-01T16:45:00Z'
+        },
+        {
+          id: 'w5',
+          word: 'Meticulous',
+          pronunciation: '/məˈtɪkjələs/',
+          audioUrl: '',
+          meaning: 'دقيق جداً ومهتم بأدق التفاصيل',
+          partOfSpeech: 'صفة',
+          category: 'عمل وتقنية',
+          example: 'The architect kept meticulous notes for every phase of the design.',
+          notes: 'قريبة من Thorough و Precise.',
+          status: 'new',
+          favorite: false,
+          reviewCount: 0,
+          createdAt: '2026-12-02T11:20:00Z'
+        },
+        {
+          id: 'w6',
+          word: 'Articulate',
+          pronunciation: '/ɑːrˈtɪkjəleɪt/',
+          audioUrl: '',
+          meaning: 'يُعبّر بوضوح ودقة عن فكرة أو شعور',
+          partOfSpeech: 'فعل',
+          category: 'محادثة يومية',
+          example: 'He struggled to articulate why the plan felt incomplete.',
+          notes: 'تأتي أيضاً كصفة بمعنى واضح وفصيح.',
+          status: 'mastered',
+          favorite: false,
+          reviewCount: 3,
+          createdAt: '2026-12-03T08:10:00Z'
+        }
+      ];
+
+      function safeGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      const state = {
+        words: safeGet(STORAGE_KEY, STARTER_WORDS),
+        categories: safeGet(CAT_STORAGE_KEY, DEFAULT_CATEGORIES),
+        view: 'library',
+        layout: 'grid',
+        search: '',
+        statusFilter: 'all',
+        categoryFilter: 'all',
+        sortBy: 'newest',
+        deleteTargetId: null,
+        fc: {
+          deck: [],
+          index: 0,
+          flipped: false,
+          direction: 'word-to-meaning',
+          scope: 'due',
+          category: 'all',
+          reviewedCount: 0
+        },
+        quiz: {
+          questions: [],
+          index: 0,
+          score: 0,
+          answered: false,
+          missed: []
+        }
+      };
+
+      const STATUS_META = {
+        new: { label: 'جديدة', cls: 'badge-new', next: 'learning' },
+        learning: { label: 'قيد المراجعة', cls: 'badge-learning', next: 'mastered' },
+        mastered: { label: 'متقنة', cls: 'badge-mastered', next: 'new' }
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isLatin(text) {
+        return /^[A-Za-z0-9\s\-',.?!]+$/.test(String(text || '').trim());
+      }
+
+      function showToast(message, type) {
+        const container = $('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + (type === 'success' ? 'toast-success' : type === 'error' ? 'toast-error' : '');
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+        }, 2500);
+      }
+
+      function speakWithTTS(text) {
+        try {
+          if ('speechSynthesis' in window) {
+            const synth = window.speechSynthesis;
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = isLatin(text) ? 'en-US' : 'ar-SA';
+            utter.rate = 0.92;
+            if (synth.speaking || synth.pending) {
+              synth.cancel();
+              setTimeout(() => synth.speak(utter), 40);
+            } else {
+              synth.speak(utter);
+            }
+          } else {
+            showToast('المتصفح لا يدعم النطق الصوتي', 'error');
+          }
+        } catch (e) {
+          showToast('تعذّر تشغيل النطق الصوتي', 'error');
+        }
+      }
+
+      function speakWord(text, audioUrl) {
+        if (!text) return;
+        if (audioUrl) {
+          try {
+            const audio = new Audio(audioUrl);
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => speakWithTTS(text));
+            }
+            return;
+          } catch (e) {}
+        }
+        speakWithTTS(text);
+      }
+
+      let pronLookupSeq = 0;
+      let pronDebounceTimer = null;
+
+      async function fetchWordPhonetics(rawWord) {
+        const clean = String(rawWord || '').trim();
+        if (!clean || !isLatin(clean) || clean.includes(' ')) {
+          return { pronunciation: '', audioUrl: '' };
+        }
+        try {
+          const res = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(clean.toLowerCase()));
+          if (!res.ok) return { pronunciation: '', audioUrl: '' };
+          const data = await res.json();
+          if (!Array.isArray(data) || !data.length) return { pronunciation: '', audioUrl: '' };
+          const entry = data[0];
+          let pronunciation = entry.phonetic || '';
+          let audioUrl = '';
+          if (Array.isArray(entry.phonetics)) {
+            for (let i = 0; i < entry.phonetics.length; i++) {
+              const p = entry.phonetics[i];
+              if (!pronunciation && p.text) pronunciation = p.text;
+              if (!audioUrl && p.audio) {
+                audioUrl = p.audio.startsWith('//') ? 'https:' + p.audio : p.audio;
+              }
+            }
+          }
+          return { pronunciation, audioUrl };
+        } catch (e) {
+          return { pronunciation: '', audioUrl: '' };
+        }
+      }
+
+      function updateAutoPronUI(wordText, pronunciation, loading) {
+        const bar = $('auto-pron-bar');
+        const status = $('auto-pron-status');
+        if (!wordText || !wordText.trim()) {
+          bar.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+        if (loading) {
+          status.textContent = 'جارٍ التعرّف على النطق تلقائياً...';
+        } else if (pronunciation) {
+          status.innerHTML = 'النطق التلقائي: <span dir="ltr" class="font-latin">' + escapeHtml(pronunciation) + '</span>';
+        } else {
+          status.textContent = 'النطق الصوتي التلقائي جاهز';
+        }
+      }
+
+      function scheduleAutoPronLookup(rawWord) {
+        clearTimeout(pronDebounceTimer);
+        const trimmed = String(rawWord || '').trim();
+        $('input-pron').value = '';
+        $('input-audio-url').value = '';
+        if (!trimmed) {
+          updateAutoPronUI('', '', false);
+          return;
+        }
+        if (!isLatin(trimmed) || trimmed.includes(' ')) {
+          updateAutoPronUI(trimmed, '', false);
+          return;
+        }
+        updateAutoPronUI(trimmed, '', true);
+        const seq = ++pronLookupSeq;
+        pronDebounceTimer = setTimeout(async () => {
+          const result = await fetchWordPhonetics(trimmed);
+          if (seq !== pronLookupSeq) return;
+          $('input-pron').value = result.pronunciation;
+          $('input-audio-url').value = result.audioUrl;
+          updateAutoPronUI(trimmed, result.pronunciation, false);
+        }, 420);
+      }
+
+      let syncPushTimer = null;
+      let syncInFlight = false;
+
+      function getSyncUrl() {
+        return String(safeGet(SYNC_URL_KEY, '') || '').trim();
+      }
+
+      function updateSyncBadge(mode, text) {
+        const badge = $('sync-status-badge');
+        const headerBtn = $('btn-sync-now');
+        const disconnectBtn = $('btn-disconnect-sync');
+        const hasUrl = Boolean(getSyncUrl());
+        if (headerBtn) headerBtn.classList.toggle('hidden', !hasUrl);
+        if (disconnectBtn) disconnectBtn.classList.toggle('hidden', !hasUrl);
+        if (!badge) return;
+        badge.textContent = text;
+        badge.className = 'badge ' + (
+          mode === 'ok' ? 'badge-mastered' :
+          mode === 'busy' ? 'badge-learning' :
+          mode === 'error' ? 'badge-new' : 'badge-pos'
+        );
+      }
+
+      function setSyncTimestamp() {
+        const el = $('sync-last-time');
+        if (!el) return;
+        const now = new Date();
+        el.textContent = 'آخر مزامنة: ' + now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      async function pushToCloud(silent) {
+        const url = getSyncUrl();
+        if (!url) return;
+        syncInFlight = true;
+        updateSyncBadge('busy', 'جارٍ الرفع...');
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ words: state.words, categories: state.categories })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          updateSyncBadge('ok', 'متصل • متزامن');
+          setSyncTimestamp();
+          if (!silent) showToast('تمت مزامنة كلماتك مع Google Sheets', 'success');
+        } catch (e) {
+          updateSyncBadge('error', 'تعذّر الاتصال');
+          if (!silent) showToast('تعذّرت المزامنة — تأكد من رابط السكربت وصلاحيات النشر', 'error');
+        } finally {
+          syncInFlight = false;
+        }
+      }
+
+      async function pullFromCloud(silent) {
+        const url = getSyncUrl();
+        if (!url || syncInFlight) return;
+        syncInFlight = true;
+        updateSyncBadge('busy', 'جارٍ المزامنة...');
+        try {
+          const res = await fetch(url, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error('Bad response');
+          if (Array.isArray(data.words) && data.words.length > 0) {
+            state.words = data.words;
+            if (Array.isArray(data.categories) && data.categories.length > 0) {
+              state.categories = data.categories;
+            }
+            safeSet(STORAGE_KEY, state.words);
+            safeSet(CAT_STORAGE_KEY, state.categories);
+            populateCategorySelects();
+            if (state.view === 'library') renderLibrary();
+            else if (state.view === 'flashcards') initFlashcards(false);
+            updateSyncBadge('ok', 'متصل • متزامن');
+            setSyncTimestamp();
+            if (!silent) showToast('تم تحديث القاموس من Google Sheets', 'success');
+          } else {
+            // Sheet is empty on first connect -> push local words up
+            syncInFlight = false;
+            await pushToCloud(silent);
+            return;
+          }
+        } catch (e) {
+          updateSyncBadge('error', 'تعذّر الاتصال');
+          if (!silent) showToast('تعذّر الجلب من Google Sheets — تحقق من الرابط', 'error');
+        } finally {
+          syncInFlight = false;
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!getSyncUrl()) return;
+        clearTimeout(syncPushTimer);
+        syncPushTimer = setTimeout(() => { pushToCloud(true); }, 650);
+      }
+
+      function persist() {
+        safeSet(STORAGE_KEY, state.words);
+        safeSet(CAT_STORAGE_KEY, state.categories);
+        scheduleCloudPush();
+      }
+
+      function copyTextSafe(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        safeSet(THEME_STORAGE_KEY, theme);
+        const metaTheme = $('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#4f46e5');
+        const wrap = $('theme-icon-wrap');
+        if (wrap) wrap.innerHTML = svgIcon(isDark ? 'sun' : 'moon', '', false);
+      }
+
+      function populateCategorySelects() {
+        const selects = [
+          { el: $('filter-category'), includeAll: true, current: state.categoryFilter },
+          { el: $('fc-filter-category'), includeAll: true, current: state.fc.category },
+          { el: $('quiz-category'), includeAll: true, current: $('quiz-category').value || 'all' },
+          { el: $('input-category'), includeAll: false, current: $('input-category').value || state.categories[0] }
+        ];
+        selects.forEach(({ el, includeAll, current }) => {
+          if (!el) return;
+          el.innerHTML = '';
+          if (includeAll) {
+            const optAll = document.createElement('option');
+            optAll.value = 'all';
+            optAll.textContent = 'كل التصنيفات';
+            el.appendChild(optAll);
+          }
+          state.categories.forEach((cat) => {
+            const opt = document.createElement('option');
+            opt.value = cat;
+            opt.textContent = cat;
+            el.appendChild(opt);
+          });
+          let matched = false;
+          for (let i = 0; i < el.options.length; i++) {
+            if (el.options[i].value === current) matched = true;
+          }
+          if (matched) el.value = current;
+        });
+        renderCategoriesChips();
+      }
+
+      function renderCategoriesChips() {
+        const wrap = $('categories-list');
+        wrap.innerHTML = '';
+        state.categories.forEach((cat) => {
+          const count = state.words.filter((w) => w.category === cat).length;
+          const chip = document.createElement('div');
+          chip.className = 'cat-chip';
+          chip.innerHTML =
+            '<span>' + escapeHtml(cat) + '</span>' +
+            '<span style="color:var(--text-3);font-size:11px;">(' + count + ')</span>' +
+            (state.categories.length > 1
+              ? '<button type="button" data-del-cat="' + escapeHtml(cat) + '" style="color:var(--text-3);font-size:15px;line-height:1;" title="حذف التصنيف">&times;</button>'
+              : '');
+          wrap.appendChild(chip);
+        });
+      }
+
+      function renderStats() {
+        const total = state.words.length;
+        const mastered = state.words.filter((w) => w.status === 'mastered').length;
+        const learning = state.words.filter((w) => w.status === 'learning').length;
+        const fresh = state.words.filter((w) => w.status === 'new').length;
+        const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+        const learningPct = total > 0 ? Math.round((learning / total) * 100) : 0;
+
+        $('stat-total').textContent = total;
+        $('stat-mastered').textContent = mastered;
+        $('stat-percent').textContent = pct + '%';
+        $('stat-learning').textContent = learning;
+        $('stat-new').textContent = fresh;
+        $('bar-mastered').style.width = pct + '%';
+        $('bar-learning').style.width = learningPct + '%';
+        $('bar-label').textContent = mastered + ' / ' + total;
+      }
+
+      function getFilteredWords() {
+        const q = state.search.trim().toLowerCase();
+        let list = state.words.filter((w) => {
+          if (state.statusFilter === 'favorite' && !w.favorite) return false;
+          if (state.statusFilter !== 'all' && state.statusFilter !== 'favorite' && w.status !== state.statusFilter) return false;
+          if (state.categoryFilter !== 'all' && w.category !== state.categoryFilter) return false;
+          if (q) {
+            const hay = (w.word + ' ' + w.meaning + ' ' + (w.example || '') + ' ' + (w.notes || '') + ' ' + w.category).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list = list.slice();
+        if (state.sortBy === 'newest') {
+          list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        } else if (state.sortBy === 'alpha') {
+          list.sort((a, b) => a.word.localeCompare(b.word, 'en', { sensitivity: 'base' }));
+        } else if (state.sortBy === 'least-reviewed') {
+          list.sort((a, b) => (a.reviewCount || 0) - (b.reviewCount || 0));
+        } else if (state.sortBy === 'most-reviewed') {
+          list.sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
+        }
+        return list;
+      }
+
+      function renderLibrary() {
+        renderStats();
+        const words = getFilteredWords();
+        const container = $('words-container');
+        const empty = $('empty-state');
+
+        $('results-count').textContent = 'عرض ' + words.length + ' من ' + state.words.length + ' كلمة';
+
+        if (words.length === 0) {
+          container.innerHTML = '';
+          container.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        container.classList.remove('hidden');
+
+        if (state.layout === 'grid') {
+          container.className = 'words-grid';
+          container.innerHTML = words.map((w) => {
+            const meta = STATUS_META[w.status] || STATUS_META.new;
+            const latinWord = isLatin(w.word);
+            const latinEx = isLatin(w.example);
+            return `
+              <article class="word-card">
+                <div>
+                  <div class="word-card-head">
+                    <div style="min-width:0;">
+                      <div class="word-title-row">
+                        <h3 ${latinWord ? 'dir="ltr"' : ''} class="word-title ${latinWord ? 'font-latin' : ''}">${escapeHtml(w.word)}</h3>
+                        <button type="button" data-action="speak" data-id="${w.id}" class="mini-btn" title="استمع للنطق" aria-label="استمع للنطق">${svgIcon('volume-2', 'sm', false)}</button>
+                      </div>
+                      ${w.pronunciation ? `<p dir="ltr" class="word-pron font-latin" style="text-align:right;">${escapeHtml(w.pronunciation)}</p>` : ''}
+                    </div>
+                    <button type="button" data-action="favorite" data-id="${w.id}" class="mini-btn ${w.favorite ? 'fav-on' : ''}" title="المفضلة" aria-label="المفضلة">${svgIcon('star', 'sm', w.favorite)}</button>
+                  </div>
+                  <p class="word-meaning">${escapeHtml(w.meaning)}</p>
+                  ${w.example ? `<p ${latinEx ? 'dir="ltr"' : ''} class="word-example ${latinEx ? 'font-latin' : ''}" style="${latinEx ? 'text-align:left;' : ''}">“${escapeHtml(w.example)}”</p>` : ''}
+                  ${w.notes ? `<p class="word-note">${svgIcon('sticky-note', 'sm', false)}<span>${escapeHtml(w.notes)}</span></p>` : ''}
+                </div>
+                <div class="word-card-foot">
+                  <div class="badges-row">
+                    <button type="button" data-action="cycle-status" data-id="${w.id}" class="badge ${meta.cls}" title="اضغط لتغيير الحالة">${meta.label}</button>
+                    <span class="badge badge-pos">${escapeHtml(w.partOfSpeech)}</span>
+                    <span class="badge badge-cat">${escapeHtml(w.category)}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <button type="button" data-action="edit" data-id="${w.id}" class="mini-btn" title="تعديل" aria-label="تعديل">${svgIcon('pencil', 'sm', false)}</button>
+                    <button type="button" data-action="delete" data-id="${w.id}" class="mini-btn danger" title="حذف" aria-label="حذف">${svgIcon('trash-2', 'sm', false)}</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+        } else {
+          container.className = 'words-list';
+          container.innerHTML = words.map((w) => {
+            const meta = STATUS_META[w.status] || STATUS_META.new;
+            const latinWord = isLatin(w.word);
+            return `
+              <article class="word-row-card">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                  <button type="button" data-action="favorite" data-id="${w.id}" class="mini-btn ${w.favorite ? 'fav-on' : ''}" aria-label="المفضلة">${svgIcon('star', 'sm', w.favorite)}</button>
+                  <div style="min-width:0;flex:1;">
+                    <div class="word-title-row">
+                      <span ${latinWord ? 'dir="ltr"' : ''} class="${latinWord ? 'font-latin' : ''}" style="font-size:16px;font-weight:800;">${escapeHtml(w.word)}</span>
+                      <button type="button" data-action="speak" data-id="${w.id}" class="mini-btn" aria-label="استمع">${svgIcon('volume-2', 'sm', false)}</button>
+                      <span style="color:var(--text-3);">•</span>
+                      <span style="font-size:14px;font-weight:600;color:var(--text-2);">${escapeHtml(w.meaning)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <div class="badges-row">
+                    <span class="badge badge-cat">${escapeHtml(w.category)}</span>
+                    <button type="button" data-action="cycle-status" data-id="${w.id}" class="badge ${meta.cls}">${meta.label}</button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <button type="button" data-action="edit" data-id="${w.id}" class="mini-btn" aria-label="تعديل">${svgIcon('pencil', 'sm', false)}</button>
+                    <button type="button" data-action="delete" data-id="${w.id}" class="mini-btn danger" aria-label="حذف">${svgIcon('trash-2', 'sm', false)}</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+      }
+
+      function switchView(viewName) {
+        state.view = viewName;
+        ['library', 'flashcards', 'quiz'].forEach((v) => {
+          const sec = $('view-' + v);
+          const tab = $('nav-' + v);
+          const mtab = $('mnav-' + v);
+          const active = v === viewName;
+          if (sec) sec.classList.toggle('hidden', !active);
+          if (tab) tab.classList.toggle('active', active);
+          if (mtab) mtab.classList.toggle('active', active);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (viewName === 'library') {
+          renderLibrary();
+        } else if (viewName === 'flashcards') {
+          initFlashcards(false);
+        } else if (viewName === 'quiz') {
+          resetQuizToSetup();
+        }
+      }
+
+      // Flashcards
+      function buildFlashcardDeck(shuffle) {
+        let pool = state.words.filter((w) => {
+          if (state.fc.scope === 'due' && w.status === 'mastered') return false;
+          if (state.fc.scope === 'favorite' && !w.favorite) return false;
+          if (state.fc.category !== 'all' && w.category !== state.fc.category) return false;
+          return true;
+        }).slice();
+
+        if (shuffle) {
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+          }
+        }
+        return pool;
+      }
+
+      function initFlashcards(shuffle) {
+        state.fc.deck = buildFlashcardDeck(shuffle);
+        state.fc.index = 0;
+        state.fc.flipped = false;
+        state.fc.reviewedCount = 0;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        const activeArea = $('fc-active-area');
+        const doneArea = $('fc-done-state');
+
+        if (state.fc.deck.length === 0) {
+          activeArea.classList.add('hidden');
+          doneArea.classList.remove('hidden');
+          $('fc-done-title').textContent = 'لا توجد بطاقات للمراجعة في هذا النطاق';
+          $('fc-done-desc').textContent = 'جرّب اختيار "كل الكلمات" من القائمة أعلاه أو أضف كلمات جديدة لبدء المراجعة.';
+          return;
+        }
+
+        if (state.fc.index >= state.fc.deck.length) {
+          activeArea.classList.add('hidden');
+          doneArea.classList.remove('hidden');
+          $('fc-done-title').textContent = 'أحسنت! أنهيت جلسة المراجعة';
+          $('fc-done-desc').textContent = 'قمت بمراجعة ' + state.fc.reviewedCount + ' من أصل ' + state.fc.deck.length + ' بطاقة في هذه الجلسة.';
+          return;
+        }
+
+        activeArea.classList.remove('hidden');
+        doneArea.classList.add('hidden');
+
+        const w = state.fc.deck[state.fc.index];
+        const meta = STATUS_META[w.status] || STATUS_META.new;
+        const pct = Math.round(((state.fc.index + 1) / state.fc.deck.length) * 100);
+
+        $('fc-counter').textContent = 'البطاقة ' + (state.fc.index + 1) + ' من ' + state.fc.deck.length;
+        $('fc-progress-bar').style.width = pct + '%';
+
+        const cardEl = $('fc-card-wrapper');
+        cardEl.classList.toggle('is-back', state.fc.flipped);
+        $('fc-front-face').classList.toggle('hidden', state.fc.flipped);
+        $('fc-back-face').classList.toggle('hidden', !state.fc.flipped);
+
+        const wordFirst = state.fc.direction === 'word-to-meaning';
+        $('fc-front-badge').textContent = w.partOfSpeech + ' • ' + w.category;
+        $('fc-front-main').textContent = wordFirst ? w.word : w.meaning;
+        $('fc-front-main').setAttribute('dir', wordFirst && isLatin(w.word) ? 'ltr' : 'rtl');
+        $('fc-front-sub').textContent = wordFirst ? (w.pronunciation || '') : '';
+
+        $('fc-back-category').textContent = w.category;
+        $('fc-back-status').textContent = meta.label;
+        $('fc-back-status').className = 'badge ' + meta.cls;
+        $('fc-back-main').textContent = wordFirst ? w.meaning : w.word;
+        $('fc-back-main').setAttribute('dir', !wordFirst && isLatin(w.word) ? 'ltr' : 'rtl');
+
+        const exEl = $('fc-back-example');
+        if (w.example) {
+          exEl.textContent = '“' + w.example + '”';
+          exEl.setAttribute('dir', isLatin(w.example) ? 'ltr' : 'rtl');
+          exEl.classList.remove('hidden');
+        } else {
+          exEl.classList.add('hidden');
+        }
+
+        const noteEl = $('fc-back-notes');
+        if (w.notes) {
+          noteEl.textContent = 'ملاحظة: ' + w.notes;
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.classList.add('hidden');
+        }
+      }
+
+      function rateCurrentCard(newStatus) {
+        const card = state.fc.deck[state.fc.index];
+        if (!card) return;
+        const target = state.words.find((w) => w.id === card.id);
+        if (target) {
+          target.status = newStatus;
+          target.reviewCount = (target.reviewCount || 0) + 1;
+          persist();
+        }
+        state.fc.reviewedCount += 1;
+        state.fc.flipped = false;
+        state.fc.index += 1;
+        renderFlashcard();
+      }
+
+      // Quiz
+      function resetQuizToSetup() {
+        $('quiz-setup').classList.remove('hidden');
+        $('quiz-active').classList.add('hidden');
+        $('quiz-result').classList.add('hidden');
+        const hasEnough = state.words.length >= 4;
+        $('quiz-warning').classList.toggle('hidden', hasEnough);
+        $('btn-start-quiz').disabled = !hasEnough;
+        $('btn-start-quiz').style.opacity = hasEnough ? '1' : '0.5';
+      }
+
+      function startQuiz() {
+        const cat = $('quiz-category').value;
+        const countVal = $('quiz-count').value;
+        let pool = state.words.filter((w) => cat === 'all' || w.category === cat);
+        if (pool.length < 1) {
+          showToast('لا توجد كلمات في هذا التصنيف', 'error');
+          return;
+        }
+        if (state.words.length < 4) {
+          showToast('أضف 4 كلمات على الأقل لبدء الاختبار', 'error');
+          return;
+        }
+
+        pool = pool.slice().sort(() => Math.random() - 0.5);
+        const limit = countVal === 'all' ? pool.length : Math.min(Number(countVal), pool.length);
+        const selected = pool.slice(0, limit);
+
+        state.quiz.questions = selected.map((correctWord) => {
+          const distractors = state.words
+            .filter((w) => w.id !== correctWord.id)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3);
+          const options = [correctWord].concat(distractors).sort(() => Math.random() - 0.5);
+          return { word: correctWord, options };
+        });
+
+        state.quiz.index = 0;
+        state.quiz.score = 0;
+        state.quiz.answered = false;
+        state.quiz.missed = [];
+
+        $('quiz-setup').classList.add('hidden');
+        $('quiz-result').classList.add('hidden');
+        $('quiz-active').classList.remove('hidden');
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        const q = state.quiz.questions[state.quiz.index];
+        const total = state.quiz.questions.length;
+        state.quiz.answered = false;
+
+        $('quiz-q-counter').textContent = 'السؤال ' + (state.quiz.index + 1) + ' من ' + total;
+        $('quiz-score-live').textContent = 'النتيجة: ' + state.quiz.score;
+        $('quiz-progress').style.width = Math.round(((state.quiz.index + 1) / total) * 100) + '%';
+
+        $('quiz-word').textContent = q.word.word;
+        $('quiz-word').setAttribute('dir', isLatin(q.word.word) ? 'ltr' : 'rtl');
+        $('quiz-pron').textContent = q.word.pronunciation || '';
+        $('quiz-next-wrap').classList.add('hidden');
+
+        $('quiz-options').innerHTML = q.options.map((opt) =>
+          '<button type="button" data-quiz-opt="' + opt.id + '" class="quiz-opt">' + escapeHtml(opt.meaning) + '</button>'
+        ).join('');
+      }
+
+      function handleQuizAnswer(chosenId) {
+        if (state.quiz.answered) return;
+        state.quiz.answered = true;
+
+        const q = state.quiz.questions[state.quiz.index];
+        const isCorrect = chosenId === q.word.id;
+
+        if (isCorrect) state.quiz.score += 1;
+        else state.quiz.missed.push(q.word);
+
+        const target = state.words.find((w) => w.id === q.word.id);
+        if (target) {
+          target.reviewCount = (target.reviewCount || 0) + 1;
+          if (!isCorrect && target.status === 'mastered') target.status = 'learning';
+          persist();
+        }
+
+        $('quiz-score-live').textContent = 'النتيجة: ' + state.quiz.score;
+
+        const btns = document.querySelectorAll('.quiz-opt');
+        for (let i = 0; i < btns.length; i++) {
+          const btn = btns[i];
+          const id = btn.getAttribute('data-quiz-opt');
+          btn.disabled = true;
+          if (id === q.word.id) btn.classList.add('correct');
+          else if (id === chosenId && !isCorrect) btn.classList.add('wrong');
+          else btn.classList.add('dim');
+        }
+
+        $('btn-quiz-next').querySelector('span').textContent =
+          state.quiz.index + 1 >= state.quiz.questions.length ? 'عرض النتيجة' : 'السؤال التالي';
+        $('quiz-next-wrap').classList.remove('hidden');
+      }
+
+      function showQuizResult() {
+        $('quiz-active').classList.add('hidden');
+        $('quiz-result').classList.remove('hidden');
+        const total = state.quiz.questions.length;
+        const score = state.quiz.score;
+        const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+
+        $('quiz-final-score').textContent = score + ' / ' + total + ' (' + pct + '%)';
+        $('quiz-final-msg').textContent =
+          pct >= 85 ? 'ممتاز! حصيلتك اللغوية راسخة جداً.' :
+          pct >= 60 ? 'أداء جيد! مراجعة سريعة ستثبّت باقي الكلمات.' :
+          'بداية طيبة! جرّب جلسة البطاقات التعليمية ثم أعد الاختبار.';
+
+        const missedWrap = $('quiz-missed-wrap');
+        const missedList = $('quiz-missed-list');
+        if (state.quiz.missed.length > 0) {
+          missedWrap.classList.remove('hidden');
+          missedList.innerHTML = state.quiz.missed.map((w) =>
+            '<li style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">' +
+            '<strong class="' + (isLatin(w.word) ? 'font-latin' : '') + '">' + escapeHtml(w.word) + '</strong>' +
+            '<span style="color:var(--text-2);">' + escapeHtml(w.meaning) + '</span></li>'
+          ).join('');
+        } else {
+          missedWrap.classList.add('hidden');
+        }
+      }
+
+      // Modals
+      function openWordModal(wordObj) {
+        populateCategorySelects();
+        if (wordObj) {
+          $('modal-word-title').textContent = 'تعديل الكلمة';
+          $('input-id').value = wordObj.id;
+          $('input-word').value = wordObj.word;
+          $('input-pron').value = wordObj.pronunciation || '';
+          $('input-audio-url').value = wordObj.audioUrl || '';
+          $('input-meaning').value = wordObj.meaning;
+          $('input-pos').value = wordObj.partOfSpeech || 'اسم';
+          $('input-category').value = state.categories.includes(wordObj.category) ? wordObj.category : state.categories[0];
+          $('input-status').value = wordObj.status || 'new';
+          $('input-example').value = wordObj.example || '';
+          $('input-notes').value = wordObj.notes || '';
+          updateAutoPronUI(wordObj.word, wordObj.pronunciation || '', false);
+        } else {
+          $('modal-word-title').textContent = 'إضافة كلمة جديدة';
+          $('form-word').reset();
+          $('input-id').value = '';
+          $('input-pron').value = '';
+          $('input-audio-url').value = '';
+          $('input-status').value = 'new';
+          updateAutoPronUI('', '', false);
+        }
+        $('modal-word').classList.remove('hidden');
+      }
+
+      function closeWordModal() { $('modal-word').classList.add('hidden'); }
+
+      function openConfirmDelete(id) {
+        const w = state.words.find((item) => item.id === id);
+        if (!w) return;
+        state.deleteTargetId = id;
+        $('confirm-text').textContent = 'هل أنت متأكد من حذف كلمة "' + w.word + '" من قاموسك؟';
+        $('modal-confirm').classList.remove('hidden');
+      }
+
+      function closeConfirmDelete() {
+        state.deleteTargetId = null;
+        $('modal-confirm').classList.add('hidden');
+      }
+
+      // Export / Import
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportJSON() {
+        const payload = { exportedAt: new Date().toISOString(), categories: state.categories, words: state.words };
+        downloadFile('mujami-dictionary.json', JSON.stringify(payload, null, 2), 'application/json');
+        showToast('تم تصدير النسخة الاحتياطية (JSON)', 'success');
+      }
+
+      function exportCSV() {
+        const headers = ['الكلمة', 'النطق', 'المعنى', 'النوع', 'التصنيف', 'الحالة', 'المثال', 'الملاحظات'];
+        const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+        const rows = state.words.map((w) => [
+          w.word, w.pronunciation, w.meaning, w.partOfSpeech, w.category,
+          (STATUS_META[w.status] || STATUS_META.new).label, w.example, w.notes
+        ].map(esc).join(','));
+        const csv = '\uFEFF' + [headers.map(esc).join(',')].concat(rows).join('\n');
+        downloadFile('mujami-dictionary.csv', csv, 'text/csv;charset=utf-8');
+        showToast('تم تصدير القاموس بصيغة CSV', 'success');
+      }
+
+      function importJSON(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const importedWords = Array.isArray(parsed) ? parsed : parsed.words;
+            if (!Array.isArray(importedWords)) throw new Error('Invalid');
+            let added = 0;
+            const existingSet = new Set(state.words.map((w) => w.word.toLowerCase()));
+            importedWords.forEach((item) => {
+              if (!item || !item.word || !item.meaning) return;
+              if (!existingSet.has(String(item.word).toLowerCase())) {
+                const cat = item.category || 'عام';
+                if (!state.categories.includes(cat)) state.categories.push(cat);
+                state.words.unshift({
+                  id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                  word: String(item.word).trim(),
+                  pronunciation: String(item.pronunciation || '').trim(),
+                  audioUrl: String(item.audioUrl || '').trim(),
+                  meaning: String(item.meaning).trim(),
+                  partOfSpeech: item.partOfSpeech || 'اسم',
+                  category: cat,
+                  example: String(item.example || '').trim(),
+                  notes: String(item.notes || '').trim(),
+                  status: ['new', 'learning', 'mastered'].includes(item.status) ? item.status : 'new',
+                  favorite: Boolean(item.favorite),
+                  reviewCount: Number(item.reviewCount) || 0,
+                  createdAt: item.createdAt || new Date().toISOString()
+                });
+                existingSet.add(String(item.word).toLowerCase());
+                added++;
+              }
+            });
+            persist();
+            populateCategorySelects();
+            renderLibrary();
+            showToast('تم استيراد ' + added + ' كلمة جديدة بنجاح', 'success');
+          } catch (err) {
+            showToast('تعذّر قراءة الملف — تأكد أنه ملف JSON صحيح', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function bindEvents() {
+        $('nav-library').addEventListener('click', () => switchView('library'));
+        $('nav-flashcards').addEventListener('click', () => switchView('flashcards'));
+        $('nav-quiz').addEventListener('click', () => switchView('quiz'));
+        $('mnav-library').addEventListener('click', () => switchView('library'));
+        $('mnav-flashcards').addEventListener('click', () => switchView('flashcards'));
+        $('mnav-quiz').addEventListener('click', () => switchView('quiz'));
+        $('mnav-add').addEventListener('click', () => openWordModal());
+
+        $('btn-toggle-theme').addEventListener('click', () => {
+          applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+        });
+
+        $('btn-open-add').addEventListener('click', () => openWordModal());
+        $('btn-empty-add').addEventListener('click', () => openWordModal());
+        $('btn-close-word-modal').addEventListener('click', closeWordModal);
+        $('btn-cancel-word').addEventListener('click', closeWordModal);
+
+        $('btn-open-data').addEventListener('click', () => {
+          renderCategoriesChips();
+          $('input-sync-url').value = getSyncUrl();
+          $('modal-data').classList.remove('hidden');
+        });
+
+        $('btn-sync-now').addEventListener('click', () => pullFromCloud(false));
+
+        $('btn-save-sync').addEventListener('click', () => {
+          const url = $('input-sync-url').value.trim();
+          if (!url || !url.startsWith('https://')) {
+            showToast('أدخل رابط Web App صحيح يبدأ بـ https://', 'error');
+            return;
+          }
+          safeSet(SYNC_URL_KEY, url);
+          updateSyncBadge('busy', 'جارٍ الربط...');
+          pullFromCloud(false);
+        });
+
+        $('btn-disconnect-sync').addEventListener('click', () => {
+          safeSet(SYNC_URL_KEY, '');
+          $('input-sync-url').value = '';
+          $('sync-last-time').textContent = '';
+          updateSyncBadge('off', 'غير متصل');
+          showToast('تم فصل المزامنة السحابية', 'info');
+        });
+
+        $('btn-copy-gas').addEventListener('click', () => {
+          copyTextSafe(APPS_SCRIPT_CODE).then(() => {
+            showToast('تم نسخ كود Google Apps Script', 'success');
+          });
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && getSyncUrl()) {
+            pullFromCloud(true);
+          }
+        });
+        $('btn-close-data-modal').addEventListener('click', () => $('modal-data').classList.add('hidden'));
+
+        ['modal-word', 'modal-data', 'modal-confirm'].forEach((id) => {
+          $(id).addEventListener('click', (e) => {
+            if (e.target === $(id)) $(id).classList.add('hidden');
+          });
+        });
+
+        $('form-word').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = $('input-id').value;
+          const word = $('input-word').value.trim();
+          const meaning = $('input-meaning').value.trim();
+          if (!word || !meaning) return;
+
+          const data = {
+            word,
+            pronunciation: $('input-pron').value.trim(),
+            audioUrl: $('input-audio-url').value.trim(),
+            meaning,
+            partOfSpeech: $('input-pos').value,
+            category: $('input-category').value || 'عام',
+            status: $('input-status').value,
+            example: $('input-example').value.trim(),
+            notes: $('input-notes').value.trim()
+          };
+
+          let savedId = id;
+          if (id) {
+            const idx = state.words.findIndex((w) => w.id === id);
+            if (idx !== -1) {
+              state.words[idx] = Object.assign({}, state.words[idx], data);
+              showToast('تم تحديث الكلمة بنجاح', 'success');
+            }
+          } else {
+            savedId = 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            state.words.unshift(Object.assign({
+              id: savedId,
+              favorite: false,
+              reviewCount: 0,
+              createdAt: new Date().toISOString()
+            }, data));
+            showToast('تمت إضافة الكلمة إلى قاموسك', 'success');
+          }
+
+          persist();
+          closeWordModal();
+          renderLibrary();
+
+          if (!data.pronunciation && !data.audioUrl && isLatin(word) && !word.includes(' ')) {
+            fetchWordPhonetics(word).then((res) => {
+              if (!res.pronunciation && !res.audioUrl) return;
+              const target = state.words.find((w) => w.id === savedId);
+              if (target) {
+                target.pronunciation = res.pronunciation || target.pronunciation;
+                target.audioUrl = res.audioUrl || target.audioUrl;
+                persist();
+                if (state.view === 'library') renderLibrary();
+              }
+            });
+          }
+        });
+
+        $('input-word').addEventListener('input', (e) => scheduleAutoPronLookup(e.target.value));
+        $('btn-preview-speak').addEventListener('click', () => {
+          const val = $('input-word').value.trim();
+          if (val) speakWord(val, $('input-audio-url').value.trim());
+        });
+
+        $('btn-confirm-cancel').addEventListener('click', closeConfirmDelete);
+        $('btn-confirm-ok').addEventListener('click', () => {
+          if (state.deleteTargetId) {
+            state.words = state.words.filter((w) => w.id !== state.deleteTargetId);
+            persist();
+            renderLibrary();
+            showToast('تم حذف الكلمة', 'info');
+          }
+          closeConfirmDelete();
+        });
+
+        $('search-input').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          $('btn-clear-search').classList.toggle('hidden', !state.search);
+          renderLibrary();
+        });
+
+        $('btn-clear-search').addEventListener('click', () => {
+          state.search = '';
+          $('search-input').value = '';
+          $('btn-clear-search').classList.add('hidden');
+          renderLibrary();
+        });
+
+        $('filter-category').addEventListener('change', (e) => {
+          state.categoryFilter = e.target.value;
+          renderLibrary();
+        });
+
+        $('sort-select').addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          renderLibrary();
+        });
+
+        $('status-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.status-pill');
+          if (!btn) return;
+          state.statusFilter = btn.getAttribute('data-status');
+          document.querySelectorAll('.status-pill').forEach((p) => {
+            p.classList.toggle('active', p.getAttribute('data-status') === state.statusFilter);
+          });
+          renderLibrary();
+        });
+
+        $('btn-reset-filters').addEventListener('click', () => {
+          state.search = '';
+          state.statusFilter = 'all';
+          state.categoryFilter = 'all';
+          $('search-input').value = '';
+          $('btn-clear-search').classList.add('hidden');
+          $('filter-category').value = 'all';
+          document.querySelectorAll('.status-pill').forEach((p) => {
+            p.classList.toggle('active', p.getAttribute('data-status') === 'all');
+          });
+          renderLibrary();
+        });
+
+        $('btn-view-grid').addEventListener('click', () => {
+          state.layout = 'grid';
+          $('btn-view-grid').classList.add('active');
+          $('btn-view-list').classList.remove('active');
+          renderLibrary();
+        });
+
+        $('btn-view-list').addEventListener('click', () => {
+          state.layout = 'list';
+          $('btn-view-list').classList.add('active');
+          $('btn-view-grid').classList.remove('active');
+          renderLibrary();
+        });
+
+        $('words-container').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          const word = state.words.find((w) => w.id === id);
+          if (!word) return;
+
+          if (action === 'speak') speakWord(word.word, word.audioUrl);
+          else if (action === 'favorite') { word.favorite = !word.favorite; persist(); renderLibrary(); }
+          else if (action === 'cycle-status') { word.status = (STATUS_META[word.status] || STATUS_META.new).next; persist(); renderLibrary(); }
+          else if (action === 'edit') openWordModal(word);
+          else if (action === 'delete') openConfirmDelete(id);
+        });
+
+        $('form-category').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = $('input-new-category').value.trim();
+          if (!name) return;
+          if (state.categories.includes(name)) { showToast('هذا التصنيف موجود بالفعل', 'error'); return; }
+          state.categories.push(name);
+          $('input-new-category').value = '';
+          persist();
+          populateCategorySelects();
+          showToast('تمت إضافة التصنيف', 'success');
+        });
+
+        $('categories-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-cat]');
+          if (!btn) return;
+          const cat = btn.getAttribute('data-del-cat');
+          if (state.categories.length <= 1) return;
+          state.categories = state.categories.filter((c) => c !== cat);
+          const fallbackCat = state.categories[0];
+          state.words.forEach((w) => { if (w.category === cat) w.category = fallbackCat; });
+          if (state.categoryFilter === cat) state.categoryFilter = 'all';
+          persist();
+          populateCategorySelects();
+          renderLibrary();
+          showToast('تم حذف التصنيف "' + cat + '"', 'info');
+        });
+
+        $('btn-export-json').addEventListener('click', exportJSON);
+        $('btn-export-csv').addEventListener('click', exportCSV);
+        $('input-import-json').addEventListener('change', (e) => {
+          importJSON(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        // Flashcards
+        $('fc-filter-scope').addEventListener('change', (e) => { state.fc.scope = e.target.value; initFlashcards(false); });
+        $('fc-filter-category').addEventListener('change', (e) => { state.fc.category = e.target.value; initFlashcards(false); });
+        $('btn-fc-direction').addEventListener('click', () => {
+          state.fc.direction = state.fc.direction === 'word-to-meaning' ? 'meaning-to-word' : 'word-to-meaning';
+          $('fc-dir-label').textContent = state.fc.direction === 'word-to-meaning' ? 'الكلمة ← المعنى' : 'المعنى ← الكلمة';
+          state.fc.flipped = false;
+          renderFlashcard();
+        });
+        $('btn-fc-shuffle').addEventListener('click', () => { initFlashcards(true); showToast('تم خلط البطاقات', 'info'); });
+        $('fc-card-wrapper').addEventListener('click', (e) => {
+          if (e.target.closest('#btn-fc-speak')) return;
+          state.fc.flipped = !state.fc.flipped;
+          renderFlashcard();
+        });
+        $('btn-fc-speak').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const card = state.fc.deck[state.fc.index];
+          if (card) speakWord(card.word, card.audioUrl);
+        });
+        $('btn-rate-hard').addEventListener('click', () => rateCurrentCard('new'));
+        $('btn-rate-good').addEventListener('click', () => rateCurrentCard('learning'));
+        $('btn-rate-easy').addEventListener('click', () => rateCurrentCard('mastered'));
+        $('btn-fc-prev').addEventListener('click', () => {
+          if (state.fc.index > 0) { state.fc.index -= 1; state.fc.flipped = false; renderFlashcard(); }
+        });
+        $('btn-fc-next').addEventListener('click', () => {
+          if (state.fc.index < state.fc.deck.length - 1) { state.fc.index += 1; state.fc.flipped = false; renderFlashcard(); }
+        });
+        $('btn-fc-restart').addEventListener('click', () => initFlashcards(true));
+        $('btn-fc-back-lib').addEventListener('click', () => switchView('library'));
+
+        // Swipe on Flashcard
+        let startX = 0, startY = 0;
+        $('fc-card-wrapper').addEventListener('touchstart', (e) => {
+          if (!e.touches.length) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+        $('fc-card-wrapper').addEventListener('touchend', (e) => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            if (dx < 0 && state.fc.index < state.fc.deck.length - 1) { state.fc.index += 1; state.fc.flipped = false; renderFlashcard(); }
+            else if (dx > 0 && state.fc.index > 0) { state.fc.index -= 1; state.fc.flipped = false; renderFlashcard(); }
+          }
+        }, { passive: true });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+          if (state.view !== 'flashcards') return;
+          if (!$('modal-word').classList.contains('hidden') || !$('modal-data').classList.contains('hidden')) return;
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+          if (e.code === 'Space') { e.preventDefault(); state.fc.flipped = !state.fc.flipped; renderFlashcard(); }
+          else if (e.code === 'ArrowLeft' && state.fc.index < state.fc.deck.length - 1) { state.fc.index += 1; state.fc.flipped = false; renderFlashcard(); }
+          else if (e.code === 'ArrowRight' && state.fc.index > 0) { state.fc.index -= 1; state.fc.flipped = false; renderFlashcard(); }
+        });
+
+        // Quiz
+        $('btn-start-quiz').addEventListener('click', startQuiz);
+        $('btn-quiz-speak').addEventListener('click', () => {
+          const q = state.quiz.questions[state.quiz.index];
+          if (q) speakWord(q.word.word, q.word.audioUrl);
+        });
+        $('quiz-options').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-quiz-opt]');
+          if (btn) handleQuizAnswer(btn.getAttribute('data-quiz-opt'));
+        });
+        $('btn-quiz-next').addEventListener('click', () => {
+          if (state.quiz.index + 1 >= state.quiz.questions.length) showQuizResult();
+          else { state.quiz.index += 1; renderQuizQuestion(); }
+        });
+        $('btn-quiz-retry').addEventListener('click', resetQuizToSetup);
+        $('btn-quiz-to-lib').addEventListener('click', () => switchView('library'));
+      }
+
+      function initAppleTouchIcon() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.fillStyle = '#4f46e5';
+          ctx.fillRect(0, 0, 180, 180);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(46, 52); ctx.lineTo(78, 52); ctx.quadraticCurveTo(90, 52, 90, 64);
+          ctx.lineTo(90, 130); ctx.quadraticCurveTo(80, 122, 68, 122); ctx.lineTo(46, 122);
+          ctx.closePath(); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(134, 52); ctx.lineTo(102, 52); ctx.quadraticCurveTo(90, 52, 90, 64);
+          ctx.lineTo(90, 130); ctx.quadraticCurveTo(100, 122, 112, 122); ctx.lineTo(134, 122);
+          ctx.closePath(); ctx.stroke();
+          const pngUrl = canvas.toDataURL('image/png');
+          const link = $('apple-touch-icon');
+          if (link && pngUrl) link.setAttribute('href', pngUrl);
+        } catch (e) {}
+      }
+
+      function initPWA() {
+        try {
+          const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234f46e5'/%3E%3Cpath d='M144 136h104c26.5 0 48 21.5 48 48v192c-16-14-36-22-58-22H144V136zm224 0H264c-26.5 0-48 21.5-48 48v192c16-14 36-22 58-22h94V136z' fill='none' stroke='%23ffffff' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+          const manifest = {
+            name: 'معجمي — قاموسك الشخصي',
+            short_name: 'معجمي',
+            description: 'قاموس شخصي احترافي لتنظيم ومراجعة المفردات والكلمات',
+            lang: 'ar',
+            dir: 'rtl',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#f8fafc',
+            theme_color: '#4f46e5',
+            icons: [
+              { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (e) {}
+
+        const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (isStandalone && $('pwa-status-badge')) {
+          $('pwa-status-badge').textContent = 'مثبّت كتطبيق';
+        }
+
+        let deferredPrompt = null;
+        async function triggerInstall() {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          try {
+            const choice = await deferredPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') showToast('تم تثبيت تطبيق معجمي بنجاح', 'success');
+          } catch (e) {}
+          deferredPrompt = null;
+          $('btn-install-pwa').classList.add('hidden');
+          $('btn-modal-install-pwa').classList.add('hidden');
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          $('btn-install-pwa').classList.remove('hidden');
+          $('btn-modal-install-pwa').classList.remove('hidden');
+        });
+
+        $('btn-install-pwa').addEventListener('click', triggerInstall);
+        $('btn-modal-install-pwa').addEventListener('click', triggerInstall);
+      }
+
+      function boot() {
+        renderStaticIcons();
+        bindEvents();
+        applyTheme(safeGet(THEME_STORAGE_KEY, 'light'));
+        initAppleTouchIcon();
+        initPWA();
+        populateCategorySelects();
+        renderLibrary();
+        if (getSyncUrl()) {
+          updateSyncBadge('busy', 'جارٍ المزامنة...');
+          pullFromCloud(true);
+        } else {
+          updateSyncBadge('off', 'غير متصل');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
